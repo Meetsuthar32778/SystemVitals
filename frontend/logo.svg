@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="70 70 460 460"  >
+  <defs>
+    <!-- Clip path to keep pulse lines inside the inner dark chip area -->
+    <clipPath id="inner-chip-clip">
+      <rect x="160" y="160" width="280" height="280" rx="20" ry="20" />
+    </clipPath>
+
+    <!-- Capsule Gradient for 3D/glassy effect -->
+    <linearGradient id="pill-top-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="70%" stop-color="#E2E2EC" />
+      <stop offset="100%" stop-color="#C5C5D8" />
+    </linearGradient>
+
+    <linearGradient id="pill-bot-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9B8BFF" />
+      <stop offset="50%" stop-color="#7B61FF" />
+      <stop offset="100%" stop-color="#5A3EE8" />
+    </linearGradient>
+  </defs>
+
+  <g id="cpu-chip">
+    <!-- Outer Pins (Top, Bottom, Left, Right) -->
+    <!-- Top Pins -->
+    <path d="M 210,140 L 210,80 M 246,140 L 246,80 M 282,140 L 282,80 M 318,140 L 318,80 M 354,140 L 354,80 M 390,140 L 390,80" 
+          stroke="#4D49B8" stroke-width="12" stroke-linecap="round" />
+    
+    <!-- Bottom Pins -->
+    <path d="M 210,460 L 210,520 M 246,460 L 246,520 M 282,460 L 282,520 M 318,460 L 318,520 M 354,460 L 354,520 M 390,460 L 390,520" 
+          stroke="#4D49B8" stroke-width="12" stroke-linecap="round" />
+
+    <!-- Left Pins -->
+    <path d="M 140,210 L 80,210 M 140,246 L 80,246 M 140,282 L 80,282 M 140,318 L 80,318 M 140,354 L 80,354 M 140,390 L 80,390" 
+          stroke="#4D49B8" stroke-width="12" stroke-linecap="round" />
+
+    <!-- Right Pins -->
+    <path d="M 460,210 L 520,210 M 460,246 L 520,246 M 460,282 L 520,282 M 460,318 L 520,318 M 460,354 L 520,354 M 460,390 L 520,390" 
+          stroke="#4D49B8" stroke-width="12" stroke-linecap="round" />
+
+    <!-- Outer Chip Frame -->
+    <rect x="140" y="140" width="320" height="320" rx="36" ry="36" fill="none" stroke="#4D49B8" stroke-width="14" />
+
+    <!-- Inner Dark Base -->
+    <rect x="160" y="160" width="280" height="280" rx="20" ry="20" fill="#1C1B43" />
+  </g>
+
+  <!-- Pulse Lines Inside Chip -->
+  <g clip-path="url(#inner-chip-clip)">
+    <!-- Red/Orange High-Spike Pulse (Left side) -->
+    <path d="M 160,288 L 210,288 L 225,320 L 235,170 L 255,365 L 270,280 L 280,310 L 295,275 L 305,288 L 320,288" 
+          fill="none" stroke="#FF2A2A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Green Normal Pulse (Right side) -->
+    <path d="M 300,288 L 330,288 L 340,220 L 355,325 L 370,288 L 380,325 L 395,288 L 440,288" 
+          fill="none" stroke="#00C853" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Medical Capsule / Pill -->
+  <g id="pill" transform="translate(300, 300) rotate(-28)">
+    <!-- Bottom Half (Blue/Purple) -->
+    <path d="M -25,0 L 25,0 L 25,45 A 25,25 0 0,1 -25,45 Z" fill="url(#pill-bot-grad)" />
+    
+    <!-- Top Half (White/Light Grey) -->
+    <path d="M -25,0 L 25,0 L 25,-45 A 25,25 0 0,0 -25,-45 Z" fill="url(#pill-top-grad)" />
+
+    <!-- Capsule Center Dividing Gap/Shadow Line -->
+    <line x1="-25" y1="0" x2="25" y2="0" stroke="#1C1B43" stroke-width="1.5" opacity="0.3" />
+
+    <!-- Glossy Highlight/Reflection on Top White Half -->
+    <ellipse cx="-10" cy="-28" rx="8" ry="12" fill="#FFFFFF" opacity="0.8" transform="rotate(-15 -10 -28)"/>
+  </g>
+</svg>
