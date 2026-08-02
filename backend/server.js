@@ -19,7 +19,7 @@ app.get("/",(req,res)=>{
 app.get("/user",async (req,res)=>{
 	const {data , error} = await supabase.from("users").select("*");
 	if (error){
-		res.json(error);
+		res.status(500).json(error);
 	}
 	else{
 		res.json(data);
