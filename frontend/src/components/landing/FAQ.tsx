@@ -12,7 +12,7 @@ function FAQ() {
     const faqs = [
         { q: "What does the scanning agent detect?", a: "It reads your CPU, GPU, RAM (capacity, speed, slots), motherboard chipset/socket, storage type, and attempts PSU wattage detection with manual fallback." },
         { q: "Is my data safe?", a: "Your hardware data is processed securely. We only read hardware identifiers — no personal files, browsing history, or sensitive data is ever accessed." },
-        { q: "Can I use it without installing anything?", a: "The Build Wizard (Track 2) works entirely in the browser. For existing PC scanning (Track 1), a lightweight local agent is needed to read your hardware." },
+        { q: "Can I use it without installing anything?", a: "The Build Wizard works entirely in the browser. For existing PC scanning, a lightweight local agent is needed to read your hardware." },
         { q: "What's the difference between free and paid?", a: "Free users get 3 scans/month and the build wizard. Shop Pro adds unlimited scans, inventory management, and quoting. Enterprise adds fleet management, reports, and SSO." },
         { q: "Do you support Mac or Linux?", a: "Currently Windows-only for the scanning agent. Mac and Linux support is on the roadmap based on demand." },
     ]

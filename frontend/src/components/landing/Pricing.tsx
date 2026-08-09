@@ -10,7 +10,7 @@ function Pricing() {
         },
         {
             name: "Shop Pro", subtitle: "For PC shops",
-            price: "₹999", period: "/mo",
+            price: "₹99", period: "/mo",
             features: ["Unlimited scans", "Inventory management", "Quick quoting tool", "Customer profiles", "Priority support"],
             cta: "Start Free Trial", ctaClass: "btn btn-primary", featured: true,
         },

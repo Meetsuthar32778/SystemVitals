@@ -119,6 +119,28 @@
 .navbar-links a:hover {
     color: var(--text-primary);
 }
+.navbar-links a.active {
+    color: var(--accent);
+    position: relative;
+}
+
+.navbar-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scaleX(0.5); }
+    to { opacity: 1; transform: scaleX(1); }
+}
+
 
 .navbar-actions {
     display: flex;
