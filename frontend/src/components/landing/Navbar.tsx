@@ -1,17 +1,19 @@
 import { useTheme } from "../../hooks/useTheme";
+import { useActiveSection } from "../../hooks/useActiveSection";
 
 function Navbar() {
     const { theme, toggleTheme } = useTheme();
+    const activeSection = useActiveSection();
 
     return (
         <nav className="navbar">
             <div className="navbar-container">
                 <a href="/" className="navbar-logo">SystemVitals</a>
                 <div className="navbar-links">
-                    <a href="#how-it-works">How it works</a>
-                    <a href="#features">Features</a>
-                    <a href="#pricing">Pricing</a>
-                    <a href="#faqs">FAQs</a>
+                    <a href="#how-it-works" className={activeSection === 'how-it-works' ? 'active' : ''}>How it works</a>
+                    <a href="#features" className={activeSection === 'features' ? 'active' : ''}>Features</a>
+                    <a href="#pricing" className={activeSection === 'pricing' ? 'active' : ''}>Pricing</a>
+                    <a href="#faq" className={activeSection === 'faq' ? 'active' : ''}>FAQs</a>
                 </div>
                 <div className="navbar-actions">
                     <button className="theme-toggle" onClick={toggleTheme}>{theme === 'dark' ? '☀️' : '🌙'}</button>
