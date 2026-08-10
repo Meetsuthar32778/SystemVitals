@@ -4,5 +4,7 @@ backend/.env
 frontend/dist/
 frontend/build/
 frontend/.vite/
+frontend/package-lock.json
+forntend/package.json
 
 
