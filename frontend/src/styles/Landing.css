@@ -177,25 +177,28 @@
     overflow: hidden;
 }
 
-/* Optional: subtle radial glow behind heading */
-.hero::before {
-    content: '';
+/* Three.js Canvas Layer */
+.hero-canvas {
     position: absolute;
-    width: 600px;
-    height: 600px;
-    border-radius: 50%;
-    background: radial-gradient(circle, var(--accent-bg) 0%, transparent 70%);
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    inset: 0;
+    z-index: 0;
     pointer-events: none;
+}
+
+/* Hero text sits above the 3D scene */
+.hero-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
 
 .hero h1 {
     font-size: 4rem;
     font-weight: 700;
     max-width: 800px;
-    position: relative;
 }
 
 .hero p {
@@ -203,14 +206,12 @@
     color: var(--text-secondary);
     max-width: 600px;
     margin-top: 24px;
-    position: relative;
 }
 
 .hero-actions {
     display: flex;
     gap: 16px;
     margin-top: 40px;
-    position: relative;
 }
 
 /* Responsive */
@@ -281,9 +282,48 @@
     100% { top: 100%; }
 }
 
-/* ... keep your existing .steps-grid, .step, .step-number styles below this ... */
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
 
+.step {
+    text-align: center;
+    padding: 40px 24px;
+}
 
+.step-number {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border: 2px solid var(--accent);
+}
+
+.step h3 {
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+}
+
+.step p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+    .steps-grid { grid-template-columns: 1fr; gap: 24px; }
+}
 
 /* ============ FEATURES ============ */
 
