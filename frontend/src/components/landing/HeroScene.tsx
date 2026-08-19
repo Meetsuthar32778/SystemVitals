@@ -221,7 +221,7 @@ function PCRig({ mouseRef }: { mouseRef: React.RefObject<{ x: number; y: number 
                 {/* Front Intake Fans */}
                 <Fan position={[0, 0.9, 1.4]} size={0.4} />
                 <Fan position={[0, -0.4, 1.4]} size={0.4} />
-                <Fan position={[0, 0.9, -1.3]} size={0.4} />
+                <Fan position={[-0.5, 0.8, -1.4]} size={0.4} />
 
                 {/* bash support bar */}
                 <mesh position={[0.8, -2, 1.2]}>
@@ -317,6 +317,7 @@ function DataParticles({ count = 80 }) {
     return (
         <points ref={pointsRef}>
             <bufferGeometry>
+
                 <bufferAttribute attach="attributes-position" count={count} array={positions} itemSize={3} />
             </bufferGeometry>
             <pointsMaterial size={0.04} color="#60a5fa" transparent opacity={0.7} sizeAttenuation />

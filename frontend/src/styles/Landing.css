@@ -81,7 +81,7 @@
 }
 
 [data-theme="dark"] .navbar {
-    background: rgba(10, 15, 28, 0.85);
+    background: rgba(10, 15, 28, 0.623);
 }
 
 .navbar-container {
@@ -92,6 +92,10 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+}
+
+.navbar-container-child{
+    width: 33%;
 }
 
 .navbar-logo {
@@ -107,6 +111,7 @@
 
 .navbar-links {
     display: flex;
+    justify-content: center;
     gap: 32px;
 }
 
@@ -145,6 +150,7 @@
 .navbar-actions {
     display: flex;
     align-items: center;
+    justify-content: end;
     gap: 12px;
 }
 
