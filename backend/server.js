@@ -1,31 +1,21 @@
-const express = require("express");
-const supabase = require("./config/supabase");
-const dotenv = require("dotenv");
-const cors = require("cors");
+const express = require("express")
+const dotenv = require("dotenv")
+const cors = require("cors")
+const accountAuth = require("./routes/account")
 
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT;
-
+const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
 app.get("/",(req,res)=>{
-	res.json({"message":"API is working"});
-
+    res.json({ message : " API is working"});
 });
 
-app.get("/user",async (req,res)=>{
-	const {data , error} = await supabase.from("users").select("*");
-	if (error){
-		res.status(500).json(error);
-	}
-	else{
-		res.json(data);
-	}
-});
+app.use("/account",accountAuth);
 
-app.listen(PORT, ()=>{
-	console.log("server is running on port",PORT);
+app.listen(PORT,()=>{
+    console.log("Server is running on PORT:",{PORT});
 });
