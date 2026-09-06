@@ -1,25 +1,17 @@
 import {createRoot} from 'react-dom/client';
 import {StrictMode} from 'react';
+import {BrowserRouter,Router,Routes,Route} from "react-router-dom";
 
 import './index.css'
-import './styles/Landing.css'
 
-import Navbar from './components/landing/Navbar';
-import Footer from './components/landing/Footer';
-import Hero from './components/landing/Hero';
-import HowItWorks from './components/landing/HowItWorks';
-import Features from './components/landing/Features';
-import Pricing from './components/landing/Pricing';
-import FAQ from './components/landing/FAQ';
+import App from './App';
 
-createRoot(document.getElementById('root')!).render(
+createRoot(document.getElementById('root')!).render(  
   <StrictMode>
-    <Navbar/>
-    <Hero/>
-    <HowItWorks/>
-    <Features/>
-    <Pricing/>
-    <FAQ/>
-    <Footer/>
+    <BrowserRouter>
+      <Routes>
+        <Route path='/' element={<App></App>}></Route>
+      </Routes>
+    </BrowserRouter>
   </StrictMode>
 );
