@@ -1,13 +1,10 @@
 import { useReveal } from '../../hooks/useReveal'
-import HeroScene from './HeroScene'
 
 function Hero() {
     const ref = useReveal();
     return (
         <section className="hero reveal" ref={ref}>
 
-            {/* Three.js Background */}
-            <HeroScene />
 
             {/* Text Content */}
             <div className="hero-content">
@@ -25,7 +22,6 @@ function Hero() {
                     </a>
                 </div>
             </div>
-
         </section>
     )
 }

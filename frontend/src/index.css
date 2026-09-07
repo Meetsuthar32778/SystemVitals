@@ -17,6 +17,8 @@ html{
     --font-sans: "Inter",system-ui, serif;
     --font-display: "Outfit", system-ui, sans-serif;
     --bg-primary:#ffffff;
+    --bg-primary-blur:rgba(148, 148, 148, 0);
+    --bg-secondary-blur:rgba(148, 148, 148, 0.8);
     --bg-secondary:#f8fafc;
     --bg-surface: #ffffff;
     --text-primary:#0f172a;
@@ -33,18 +35,21 @@ html{
     /* Layout */
     --max-width: 1200px;
     --transition: all 0.25s ease;
+    scrollbar-width: none;
 }
 
 [data-theme="dark"] {
-  --bg-primary: #0a0f1c;
-  --bg-secondary: #111827;
-  --bg-surface: #1e293b;
+  --bg-primary: #000000;
+  --bg-secondary: #020202;
+  --bg-surface: #ffffff1a;
   --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --accent: #60a5fa;
+  --bg-primary-blur:rgba(0, 0, 0, 0.8);
+  --bg-secondary-blur:rgba(20, 20, 20, 0.8);
+  --text-secondary: #b9b9b9;
+  --accent: #4095fc;
   --accent-hover: #3b82f6;
   --accent-bg: rgba(96, 165, 250, 0.1);
-  --border: #1e293b;
+  --border: #3e3e3e;
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
   --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.4);
 }
