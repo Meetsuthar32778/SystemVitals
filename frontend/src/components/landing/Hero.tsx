@@ -14,7 +14,7 @@ function Hero() {
                     personalized upgrade recommendations — in seconds.
                 </p>
                 <div className="hero-actions">
-                    <a href="/register" className="btn btn-primary btn-lg">
+                    <a href="/signup" className="btn btn-primary btn-lg">
                         Scan Your PC Free
                     </a>
                     <a href="#how-it-works" className="btn btn-secondary btn-lg">

@@ -1,22 +1,22 @@
 # SystemVitals
 
-SystemVitals is a diagnostic and recommendation engine for PC hardware. It uses a shared compatibility engine and parts database to support two complementary workflows:
+SystemVitals is a diagnostic and recommendation engine for PC hardware. It provides two main workflows:
 
-- Local agent (Existing owner): a lightweight local scanner reads an existing machine and produces compatibility-aware diagnostics and upgrade recommendations.
-- Web wizard (New builder): a guided, budget-aware wizard that generates a complete, compatible parts list for new builds.
+- Local scanner (existing owner): reads a machine and produces compatibility-aware diagnostics and upgrade recommendations.
+- Web wizard (new builder): a guided, budget-aware wizard that assembles a complete, compatible parts list.
 
 Key features
 
 - Automatic hardware detection and health checks (CPU, GPU, RAM, motherboard, storage, basic PSU detection)
 - Compatibility validation against a central parts database
-- Ranked upgrade recommendations targeted to the user's primary use case (gaming, rendering, development, general use)
+- Ranked upgrade recommendations by primary use case (gaming, rendering, development, general use)
 - Exportable build lists and shop-ready summaries
 
 Repository layout
 
-- [backend](/home/dcsrt/Documents/DevOps/SystemVitals/backend) — Node.js / Express API and compatibility engine
-- [frontend](/home/dcsrt/Documents/DevOps/SystemVitals/frontend) — Vite + React + TypeScript web UI
-- [project_description.md](/home/dcsrt/Documents/DevOps/SystemVitals/project_description.md) — product concept, goals and design notes
+- backend/ — Node.js + Express API, Prisma adapter, and compatibility engine
+- frontend/ — Vite + React + TypeScript web UI
+- project_description.md — product concept, goals and design notes
 
 Quick start (development)
 
@@ -39,24 +39,35 @@ cd backend
 npm install
 ```
 
-Create a `.env` file in the `backend/` directory (do NOT commit it). At minimum set:
+Create a `.env` file in the `backend/` directory (do NOT commit it). Required variables used by the code:
 
 ```
-PORT=3000
-SUPABASE_URL=<your-supabase-url>
-SUPABASE_SERVICE_KEY=<your-supabase-service-key>
+PORT=5000
+DATABASE_URL=postgresql://<user>:<pass>@<host>:5432/<db>
+SUPABASE_URL=https://<your-supabase>.supabase.co
+SUPABASE_SERVICE_KEY=<service-role-key>
+SUPABASE_JWT_SECRET=<supabase-jwt-secret>
 ```
 
-Start the backend in development mode:
+Start the backend (run from backend/):
 
 ```bash
-npm run dev
+# simple:
+node server.js
+# or use nodemon if installed:
+npx nodemon server.js
 ```
 
-Useful backend endpoints
+Notes on backend functionality
 
-- `GET /` — health check (returns `{"message":"API is working"}`)
-- `GET /user` — reads the `users` table from Supabase and returns the rows
+- Authentication: routes use Supabase-issued JWTs (ES256) validated against the project's JWKS endpoint.
+- Data access: Prisma is configured with the @prisma/adapter-pg adapter and reads DATABASE_URL.
+- Implemented account routes (protected by JWT):
+  - `GET /` — health check (JSON {"message":"API is working"})
+  - `GET /account/me` — returns basic user profile (id, email, displayName, plan)
+  - `PATCH /account/me` — update displayName (validated)
+  - `GET /account/scans` — list scans for the authenticated user
+  - `GET /account/plan` — subscription / plan summary
 
 Frontend
 
@@ -66,17 +77,18 @@ npm install
 npm run dev
 ```
 
-Open the Vite dev server (typically at `http://localhost:5173`) and point the UI to the backend API (configure the frontend environment if necessary).
+Open the Vite dev server (typically at `http://localhost:5173`) and configure the frontend to point to the backend API (environment config in frontend/).
 
 Development notes
 
-- The backend uses Supabase; credentials are read from environment variables (`SUPABASE_URL`, `SUPABASE_SERVICE_KEY`).
-- The compatibility engine and parts database are the core of the product — see [project_description.md] for the product vision and design tradeoffs.
+- The backend depends on Supabase for auth and stores data via Prisma connected to the DATABASE_URL.
+- Do not commit any secrets (service keys, DB URLs, JWT secrets) to the repository.
+- The compatibility engine and parts database remain the core product; see project_description.md for design and tradeoffs.
 
 Contributing
 
-Contributions and issues are welcome. Open issues for design discussion and submit PRs with clear descriptions of the changes.
+Contributions and issues are welcome. Open issues for design discussion and submit PRs with clear descriptions and test steps.
 
 License
 
-No license file is included in the repository. Add an appropriate LICENSE file if you intend to publish or share this project.
+No LICENSE file is included. Add an appropriate license if you intend to publish or share this project.
