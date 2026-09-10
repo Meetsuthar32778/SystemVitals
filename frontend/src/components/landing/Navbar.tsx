@@ -1,9 +1,12 @@
+import { Link } from "react-router-dom";
 import { useTheme } from "../../hooks/useTheme";
 import { useActiveSection } from "../../hooks/useActiveSection";
+import { useAuth } from "../../hooks/useAuth";
 
 function Navbar() {
     const { theme, toggleTheme } = useTheme();
     const activeSection = useActiveSection();
+    const { session, signOut } = useAuth();
 
     return (
         <nav className="navbar">
@@ -19,11 +22,18 @@ function Navbar() {
                 </div>
                 <div className="navbar-actions navbar-container-child">
                     <button className="theme-toggle" onClick={toggleTheme}>{theme === 'dark' ? '☀️' : '🌙'}</button>
-                    <a href="/login" className="btn btn-secondary">Log In</a>
-                    <a href="/signup" className="btn btn-primary">Get Started</a>
-
+                    {session ? (
+                        <>
+                            <Link to="/account" className="btn btn-secondary">Dashboard</Link>
+                            <button className="btn btn-primary" onClick={signOut}>Log out</button>
+                        </>
+                    ) : (
+                        <>
+                            <Link to="/login" className="btn btn-secondary">Log In</Link>
+                            <Link to="/signup" className="btn btn-primary">Get Started</Link>
+                        </>
+                    )}
                 </div>
-
             </div>
         </nav>
     )
