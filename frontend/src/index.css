@@ -29,7 +29,7 @@ html{
     --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
     --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.1);
     /* Radii */
-    --radius-sm: 8px;
+    --radius-sm: 2rem;
     --radius-md: 12px;
     --radius-lg: 20px;
     /* Layout */

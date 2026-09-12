@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient'
+import "../styles/Auth.css"
 
 function LoginPage() {
     const navigate = useNavigate()
@@ -31,40 +32,43 @@ function LoginPage() {
 
     return (
         <section className="auth-page">
-            <form className="auth-card" onSubmit={handleSubmit}>
-                <h2>Log in</h2>
-                <p className="auth-subtitle">Welcome back</p>
+            <div></div>
+            <div>
+                <form className="auth-card" onSubmit={handleSubmit}>
+                    <h1>Log in</h1>
+                    <p className="auth-subtitle">Welcome back</p>
 
-                {error && <div className="auth-error">{error}</div>}
+                    {error && <div className="auth-error">{error}</div>}
 
-                <label htmlFor="email">Email</label>
-                <input
-                    id="email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                    autoComplete="email"
-                />
+                    <label htmlFor="email">Email</label>
+                    <input
+                        id="email"
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        required
+                        autoComplete="email"
+                    />
 
-                <label htmlFor="password">Password</label>
-                <input
-                    id="password"
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                    autoComplete="current-password"
-                />
+                    <label htmlFor="password">Password</label>
+                    <input
+                        id="password"
+                        type="password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        required
+                        autoComplete="current-password"
+                    />
 
-                <button type="submit" className="btn btn-primary btn-lg" disabled={loading}>
-                    {loading ? 'Logging in...' : 'Log In'}
-                </button>
+                    <button type="submit" className="btn btn-primary btn-lg" disabled={loading}>
+                        {loading ? 'Logging in...' : 'Log In'}
+                    </button>
 
-                <p className="auth-footer">
-                    Don't have an account? <Link to="/signup">Sign up</Link>
-                </p>
-            </form>
+                    <p className="auth-footer">
+                        Don't have an account? <Link to="/signup">Sign up</Link>
+                    </p>
+                </form>
+            </div>
         </section>
     )
 }

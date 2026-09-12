@@ -1,0 +1,19 @@
+.auth-page{
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+
+.auth-page div {
+    width: 50%;
+    height: inherit;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.auth-card{
+    width: 90%;
+}
+.auth-card h1{
+    text-align: center;
+}
