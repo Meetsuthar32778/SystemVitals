@@ -28,6 +28,7 @@ html{
     --border:#e2e8f0;
     --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
     --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.1);
+    --auth-background:#000000b6;
     /* Radii */
     --radius-sm: 2rem;
     --radius-md: 12px;
