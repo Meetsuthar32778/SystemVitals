@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient'
+import AuthShell from '../components/Auth/AuthShell'
 
 function LoginPage() {
     const navigate = useNavigate()
@@ -14,10 +15,7 @@ function LoginPage() {
         setError(null)
         setLoading(true)
 
-        const { error: signInError } = await supabase.auth.signInWithPassword({
-            email,
-            password,
-        })
+        const { error: signInError } = await supabase.auth.signInWithPassword({ email, password })
 
         setLoading(false)
 
@@ -30,42 +28,45 @@ function LoginPage() {
     }
 
     return (
-        <section className="auth-page">
-            <form className="auth-card" onSubmit={handleSubmit}>
-                <h2>Log in</h2>
-                <p className="auth-subtitle">Welcome back</p>
-
+        <AuthShell
+            title="Welcome back"
+            subtitle="Log in to check on your PC"
+            footer={<>Don't have an account? <Link to="/signup">Sign up</Link></>}
+        >
+            <form className="auth-form" onSubmit={handleSubmit}>
                 {error && <div className="auth-error">{error}</div>}
 
-                <label htmlFor="email">Email</label>
-                <input
-                    id="email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                    autoComplete="email"
-                />
+                <div className="auth-field">
+                    <label htmlFor="email">Email</label>
+                    <input
+                        id="email"
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        required
+                        autoComplete="email"
+                        autoFocus
+                    />
+                </div>
 
-                <label htmlFor="password">Password</label>
-                <input
-                    id="password"
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                    autoComplete="current-password"
-                />
+                <div className="auth-field">
+                    <label htmlFor="password">Password</label>
+                    <input 
+                        id="password"
+                        type="password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        required
+                        autoComplete="current-password"
+                        
+                    />
+                </div>
 
-                <button type="submit" className="btn btn-primary btn-lg" disabled={loading}>
-                    {loading ? 'Logging in...' : 'Log In'}
+                <button type="submit" className="auth-submit" disabled={loading}>
+                    {loading ? 'Logging in…' : 'Log in'}
                 </button>
-
-                <p className="auth-footer">
-                    Don't have an account? <Link to="/signup">Sign up</Link>
-                </p>
             </form>
-        </section>
+        </AuthShell>
     )
 }
 
