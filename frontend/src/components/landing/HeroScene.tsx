@@ -317,7 +317,7 @@ function DataParticles({ count = 80 }) {
     return (
         <points ref={pointsRef}>
             <bufferGeometry>
-                <bufferAttribute attach="attributes-position" count={count} array={positions} itemSize={3} />
+                <bufferAttribute attach="attributes-position" args={[positions, 3]} />
             </bufferGeometry>
             <pointsMaterial size={0.04} color="#60a5fa" transparent opacity={0.7} sizeAttenuation />
         </points>
