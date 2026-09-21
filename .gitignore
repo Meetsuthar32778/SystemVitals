@@ -1,9 +1,12 @@
 node_modules/
+backend/node_modules/
 backend/.env
+.env
 
 frontend/dist/
 frontend/build/
 frontend/.vite/
+
 frontend/package-lock.json
 forntend/package.json
 

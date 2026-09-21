@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from '../hooks/useAuth'
-
+import DashNavbar from '../components/Dashbord/Dash_navbar'
+import "../styles/Dashbord.css"
 const API_BASE = import.meta.env.VITE_API_BASE_URL
 
 interface AccountInfo {
@@ -60,31 +61,34 @@ function AccountDashboard() {
 
     return (
         <section className="account-dashboard">
-            <div className="dashboard-header">
-                <h1>Welcome{account.displayName ? `, ${account.displayName}` : ''}</h1>
-                <button className="btn btn-secondary" onClick={signOut}>Log out</button>
-            </div>
+            <DashNavbar />
+            <div className="dashboard-content">
+                <div className="dashboard-header">
+                    <h1>Welcome{account.displayName ? `, ${account.displayName}` : ''}</h1>
+                    <button className="btn btn-secondary" onClick={signOut}>Log out</button>
+                </div>
 
-            <div className="dashboard-card">
-                <h3>Account</h3>
-                <p><strong>Email:</strong> {account.email}</p>
-                <p><strong>Plan:</strong> {account.plan}</p>
-            </div>
+                <div className="dashboard-card">
+                    <h3>Account</h3>
+                    <p><strong>Email:</strong> {account.email}</p>
+                    <p><strong>Plan:</strong> {account.plan}</p>
+                </div>
 
-            <div className="dashboard-card">
-                <h3>Scan History</h3>
-                {scans.length === 0 ? (
-                    <p>No scans yet. Run your first scan to see results here.</p>
-                ) : (
-                    <ul className="scan-list">
-                        {scans.map((scan) => (
-                            <li key={scan.id}>
-                                <span>{new Date(scan.createdAt).toLocaleDateString()}</span>
-                                <span className={`scan-status scan-status--${scan.status}`}>{scan.status}</span>
-                            </li>
-                        ))}
-                    </ul>
-                )}
+                <div className="dashboard-card">
+                    <h3>Scan History</h3>
+                    {scans.length === 0 ? (
+                        <p>No scans yet. Run your first scan to see results here.</p>
+                    ) : (
+                        <ul className="scan-list">
+                            {scans.map((scan) => (
+                                <li key={scan.id}>
+                                    <span>{new Date(scan.createdAt).toLocaleDateString()}</span>
+                                    <span className={`scan-status scan-status--${scan.status}`}>{scan.status}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </div>
             </div>
         </section>
     )
