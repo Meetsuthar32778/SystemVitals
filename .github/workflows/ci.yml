@@ -13,7 +13,7 @@ jobs:
         working-directory: backend
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4fd
+      - uses: actions/setup-node@v4f
         with:
           node-version: 22
           cache: npm
