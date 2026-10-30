@@ -9,7 +9,7 @@ function HowItWorks() {
 
     return (
         <section className="how-it-works reveal" id="how-it-works" ref={ref}>
-            <h2 className="section-title">How It Works</h2>
+            <h2 className="section-title">How It Works...</h2>
             <p className="section-subtitle">Three steps to a smarter upgrade</p>
             <div className="steps-grid">
                 {steps.map(s => (
