@@ -1,75 +1,110 @@
 # SystemVitals
 
-SystemVitals is a diagnostic and recommendation engine for PC hardware. It provides two main workflows:
+SystemVitals is a PC hardware diagnostics and upgrade recommendation platform. It is
+designed around two workflows:
 
-- Local scanner (existing owner): reads a machine and produces compatibility-aware diagnostics and upgrade recommendations.
-- Web wizard (new builder): a guided, budget-aware wizard that assembles a complete, compatible parts list.
+- **Existing owners:** scan a machine, identify compatibility and health concerns,
+  and receive upgrade recommendations.
+- **New builders:** assemble a complete, budget-aware parts list while checking
+  compatibility between components.
 
-Key features
+The project currently contains a React web application and an Express API with
+Supabase authentication and Prisma/PostgreSQL data access.
 
-- Automatic hardware detection and health checks (CPU, GPU, RAM, motherboard, storage, basic PSU detection)
-- Compatibility validation against a central parts database
-- Ranked upgrade recommendations by primary use case (gaming, rendering, development, general use)
-- Exportable build lists and shop-ready summaries
+## Features
 
-Repository layout
+- Supabase sign-up, login, and session management
+- Authenticated account dashboard
+- Account profile updates
+- Scan history for the authenticated user
+- Free and shop-owner plan representation
+- Prisma data models for users, shops, and scans
+- Docker images for the frontend and backend
 
-- backend/ — Node.js + Express API, Prisma adapter, and compatibility engine
-- frontend/ — Vite + React + TypeScript web UI
-- project_description.md — product concept, goals and design notes
+## Repository layout
 
-Quick start (development)
+```text
+.
+├── backend/              # Express API, authentication middleware, Prisma client
+├── frontend/             # Vite + React + TypeScript web application
+├── docker-compose.yaml    # Local container orchestration
+├── project_description.md # Product concept and design notes
+└── structure.md           # High-level project structure
+```
 
-Prerequisites
+## Prerequisites
 
-- Node.js (recommended >= 18)
-- npm (or pnpm/yarn)
+- Node.js 22 or later (the Dockerfiles use Node 22)
+- npm
+- A PostgreSQL database
+- A Supabase project for authentication
+- Docker and Docker Compose (optional, for containerized development)
 
-Clone the repo
+## Local development
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Meetsuthar32778/SystemVitals.git
 cd SystemVitals
 ```
 
-Backend
+### 2. Configure the backend
+
+Create `backend/.env` locally. Do not commit this file.
+
+```dotenv
+PORT=5000
+DATABASE_URL=postgresql://<user>:<password>@<host>:5432/<database>
+# Optional: Prisma CLI connection URL when it differs from DATABASE_URL
+DIRECT_URL=postgresql://<user>:<password>@<host>:5432/<database>
+SUPABASE_URL=https://<project-ref>.supabase.co
+```
+
+`SUPABASE_URL` is used by the API to retrieve Supabase's JWT signing keys.
+Never put a Supabase service-role key, database password, or other secret in
+frontend variables or source control.
+
+Install dependencies and generate the Prisma client:
 
 ```bash
 cd backend
 npm install
+npx prisma generate
 ```
 
-Create a `.env` file in the `backend/` directory (do NOT commit it). Required variables used by the code:
-
-```
-PORT=5000
-DATABASE_URL=postgresql://<user>:<pass>@<host>:5432/<db>
-SUPABASE_URL=https://<your-supabase>.supabase.co
-SUPABASE_SERVICE_KEY=<service-role-key>
-SUPABASE_JWT_SECRET=<supabase-jwt-secret>
-```
-
-Start the backend (run from backend/):
+Apply existing migrations to the configured database:
 
 ```bash
-# simple:
+npx prisma migrate deploy
+```
+
+Start the API from the `backend/` directory:
+
+```bash
 node server.js
-# or use nodemon if installed:
+```
+
+For automatic restarts during development:
+
+```bash
 npx nodemon server.js
 ```
 
-Notes on backend functionality
+The API is available at `http://localhost:5000`.
 
-- Authentication: routes use Supabase-issued JWTs (ES256) validated against the project's JWKS endpoint.
-- Data access: Prisma is configured with the @prisma/adapter-pg adapter and reads DATABASE_URL.
-- Implemented account routes (protected by JWT):
-  - `GET /` — health check (JSON {"message":"API is working"})
-  - `GET /account/me` — returns basic user profile (id, email, displayName, plan)
-  - `PATCH /account/me` — update displayName (validated)
-  - `GET /account/scans` — list scans for the authenticated user
-  - `GET /account/plan` — subscription / plan summary
+### 3. Configure the frontend
 
-Frontend
+Create `frontend/.env` locally with the public Supabase settings and the API
+base URL:
+
+```dotenv
+VITE_SUPABASE_URL=https://<project-ref>.supabase.co
+VITE_SUPABASE_ANON_KEY=<supabase-anon-key>
+VITE_API_BASE_URL=http://localhost:5000
+```
+
+Install dependencies and start Vite:
 
 ```bash
 cd ../frontend
@@ -77,18 +112,116 @@ npm install
 npm run dev
 ```
 
-Open the Vite dev server (typically at `http://localhost:5173`) and configure the frontend to point to the backend API (environment config in frontend/).
+Open the URL printed by Vite, normally `http://localhost:5173`.
 
-Development notes
+## Docker Compose
 
-- The backend depends on Supabase for auth and stores data via Prisma connected to the DATABASE_URL.
-- Do not commit any secrets (service keys, DB URLs, JWT secrets) to the repository.
-- The compatibility engine and parts database remain the core product; see project_description.md for design and tradeoffs.
+Docker Compose runs the API on port `5000` and serves the production frontend
+through Nginx on port `8080`.
 
-Contributing
+1. Make sure `backend/.env` contains the backend variables described above.
+2. Create a root `.env` file for the frontend build arguments:
 
-Contributions and issues are welcome. Open issues for design discussion and submit PRs with clear descriptions and test steps.
+   ```dotenv
+   VITE_SUPABASE_URL=https://<project-ref>.supabase.co
+   VITE_SUPABASE_ANON_KEY=<supabase-anon-key>
+   VITE_API_BASE_URL=http://localhost:5000
+   ```
 
-License
+3. Build and start both services:
 
-No LICENSE file is included. Add an appropriate license if you intend to publish or share this project.
+   ```bash
+   docker compose up --build
+   ```
+
+Visit `http://localhost:8080`. Stop the services with:
+
+```bash
+docker compose down
+```
+
+The Compose configuration does not provision PostgreSQL. `DATABASE_URL` must
+point to an existing database reachable by the backend container.
+
+## Available scripts
+
+### Frontend
+
+Run these commands from `frontend/`:
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Type-check and create a production build |
+| `npm run lint` | Run Oxlint |
+| `npm run preview` | Preview the production build locally |
+
+### Backend
+
+Run these commands from `backend/`:
+
+| Command | Purpose |
+| --- | --- |
+| `node server.js` | Start the API |
+| `npx nodemon server.js` | Start the API with automatic restarts |
+| `npm test` | Run Node's test runner |
+| `npx prisma generate` | Generate the Prisma client |
+| `npx prisma migrate deploy` | Apply committed migrations |
+
+## API endpoints
+
+The API listens on `PORT` (default `5000`).
+
+| Method | Path | Authentication | Description |
+| --- | --- | --- | --- |
+| `GET` | `/` | No | API health check |
+| `GET` | `/account/me` | Bearer JWT | Get the current user's profile and plan |
+| `PATCH` | `/account/me` | Bearer JWT | Update `displayName` |
+| `GET` | `/account/scans` | Bearer JWT | List the current user's scans |
+| `GET` | `/account/plan` | Bearer JWT | Get plan and subscription status |
+
+Protected endpoints expect the Supabase access token:
+
+```http
+Authorization: Bearer <supabase-access-token>
+```
+
+## Database
+
+The Prisma schema is in `backend/prisma/schema.prisma`. The current models are:
+
+- `User` — Supabase-authenticated user profile
+- `Shop` — optional shop-owner subscription information
+- `Scan` — scan status and timestamps associated with a user
+
+When changing the schema, create and review a migration during development,
+then apply committed migrations with `npx prisma migrate deploy` in deployment
+environments.
+
+## Security and configuration
+
+- Keep `backend/.env`, `frontend/.env`, and root `.env` out of commits.
+- Only the Supabase anon key belongs in frontend build variables.
+- Treat database URLs and server-side Supabase credentials as secrets.
+- Use HTTPS and a production API URL when deploying outside local development.
+- Do not expose PostgreSQL directly to the public internet unless it is
+  protected by the database provider's recommended controls.
+
+## Product direction
+
+The compatibility engine and parts database are the core product. See
+[`project_description.md`](./project_description.md) for the product concept,
+target users, pricing direction, and open questions.
+
+## Contributing
+
+Issues and pull requests are welcome. For changes, include:
+
+1. A clear description of the behavior being changed.
+2. Setup or migration steps, if applicable.
+3. Validation steps, such as `npm run lint`, `npm run build`, or `npm test`.
+
+## License
+
+This repository does not currently include a `LICENSE` file. Add an appropriate
+license before publishing or redistributing the project.
