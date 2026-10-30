@@ -8,7 +8,7 @@ function Hero() {
 
             {/* Text Content */}
             <div className="hero-content">
-                <h1>Know Yr PC.<br />Upgrade Smarter.</h1>
+                <h1>Know Your PC.<br />Upgrade Smarter.</h1>
                 <p>
                     Auto-detect your hardware, check compatibility, and get
                     personalized upgrade recommendations — in seconds.
